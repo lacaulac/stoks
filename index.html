@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Stoks</title>
+        <script src="js/semantic.min.js"></script>
+        <link rel="stylesheet" type="text/css" href="css/semantic.min.css" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+        />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </head>
+
+    <body x-data>
+        <div class="ui fixed inverted menu">
+            <div class="ui container">
+                <a
+                    href="#"
+                    class="header item"
+                    @click="$store.state.changePage(PAGES.DASHBOARD)"
+                >
+                    <h2 style="padding-right: 0.05em">S</h2>
+                    TOKS
+                </a>
+                <a
+                    href="#INVENTORY"
+                    class="item"
+                    @click="$store.state.changePage(PAGES.INVENTORY)"
+                >
+                    Inventory
+                </a>
+
+                <div class="right menu">
+                    <a
+                        href="#ADD"
+                        class="item"
+                        @click="$store.state.changePage(PAGES.ADD)"
+                    >
+                        <button>+</button>
+                    </a>
+                    <template x-if="!$store.state.login_data.logged_in">
+                        <div
+                            href="#LOGIN"
+                            class="item"
+                            @click="$store.state.changePage(PAGES.LOGIN)"
+                        >
+                            <a class="ui button">Login</a>
+                        </div>
+                    </template>
+                    <template x-if="$store.state.login_data.logged_in">
+                        <div
+                            href="#"
+                            class="item"
+                            @click="$store.state.logout()"
+                        >
+                            <a class="ui button">Logout</a>
+                        </div>
+                    </template>
+                </div>
+                <!-- <div class="ui simple dropdown item">
+                Dropdown <i class="dropdown icon"></i>
+                <div class="menu">
+                    <a class="item" href="#">Link Item</a>
+                    <a class="item" href="#">Link Item</a>
+                    <div class="divider"></div>
+                    <div class="header">Header Item</div>
+                    <div class="item">
+                        <i class="dropdown icon"></i>
+                        Sub Menu
+                        <div class="menu">
+                            <a class="item" href="#">Link Item</a>
+                            <a class="item" href="#">Link Item</a>
+                        </div>
+                    </div>
+                    <a class="item" href="#">Link Item</a>
+                </div>
+            </div> -->
+            </div>
+        </div>
+        <br />
+        <br />
+        <br />
+        <br />
+        <div class="home">
+            <input hidden id="fileInput" type="file" />
+        </div>
+        <template x-if="$store.state.page === PAGES.DASHBOARD">
+            <div>
+                <h1 class="ui center aligned header">Dashboard</h1>
+                <div class="ui inverted three column stackable grid container">
+                    <div class="column inverted">
+                        <div class="ui info message"><b>4</b> understocked</div>
+                    </div>
+                    <div class="column">
+                        <div class="ui warning message">
+                            <b>5</b> expiring soon
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="ui error message"><b>2</b> expired</div>
+                    </div>
+                </div>
+                <br />
+                <div class="ui container">
+                    <h1 class="ui header">
+                        The above values are bogus, only meant for presentation
+                        purposes. Not much happening here for now !
+                    </h1>
+                </div>
+            </div>
+        </template>
+        <template x-if="$store.state.page === PAGES.LOGIN">
+            <div>
+                <h1 class="ui center aligned header teal">Login</h1>
+
+                <template x-if="$store.state.error_message !== null">
+                    <div class="ui error message">
+                        <span x-text="$store.state.error_message"></span>
+                    </div>
+                </template>
+                <form class="ui large form">
+                    <div class="ui stacked segment">
+                        <div class="field">
+                            <div class="ui left icon input">
+                                <i class="user icon"></i>
+                                <input
+                                    type="text"
+                                    name="email"
+                                    placeholder="E-mail address"
+                                    x-model="$store.state.login_data.email"
+                                />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="ui left icon input">
+                                <i class="lock icon"></i>
+                                <input
+                                    type="password"
+                                    name="password"
+                                    placeholder="Password"
+                                    x-model="$store.state.login_data.password"
+                                />
+                            </div>
+                        </div>
+                        <div
+                            class="ui fluid large teal submit button"
+                            @click="$store.state.login_from_form()"
+                        >
+                            Login
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </template>
+        <template x-if="$store.state.page === PAGES.INVENTORY">
+            <div class="container ui">
+                <h1 class="ui center aligned header">Inventory</h1>
+                <form class="ui large form">
+                    <div class="ui icon fluid input">
+                        <input
+                            x-model="$store.state.search_string"
+                            type="text"
+                            placeholder="Search..."
+                        />
+                        <i class="search icon"></i>
+                    </div>
+                </form>
+                <!--<div>
+                    <ul>
+                        <template
+                            x-for="option in $store.state.inventorySearch"
+                        >
+                            <li>
+                                <span x-text="option.name"></span>:
+                                <span x-text="option.remaining"></span>
+                                left, expiring on
+                                <span x-text="option.expiration"></span>
+                            </li>
+                        </template>
+                    </ul>
+                </div> Old simple UI. Now a better looking one, with every piece of data (name, type, exp date (with substr(0, 10) and remaining aligned-->
+                <!-- It should look almost table like, but not as disgusting. Use "ui label" div containers for the expiration date (and don't forget the substr(0,10)) -->
+                <br />
+                <br />
+                <div class="ui stackable four column grid container">
+                    <template x-for="option in $store.state.inventorySearch">
+                        <div class="column">
+                            <div class="ui segment">
+                                <div>
+                                    <h3
+                                        class="ui header"
+                                        x-text="option.name"
+                                    ></h3>
+                                </div>
+                                <p>
+                                    <span x-text="option.type"></span>
+                                </p>
+                                <p>
+                                    <b>Remaining: </b
+                                    ><span x-text="option.remaining"></span>
+                                    <span x-text="option.unit"></span>
+                                </p>
+                                <div
+                                    class="ui label"
+                                    x-text="'Expiring on ' + option.expiration.substr(0, 10)"
+                                ></div>
+                                <button
+                                    @click="$store.state.use_dialog(option.id, option.name, option.type, option.remaining, option.unit)"
+                                    style="
+                                        float: right;
+                                        position: absolute;
+                                        right: 0.75em;
+                                        bottom: 1em;
+                                    "
+                                    class="ui button small teal"
+                                >
+                                    Use
+                                </button>
+                            </div>
+                        </div></template
+                    >
+                </div>
+            </div>
+        </template>
+        <template x-if="$store.state.page === PAGES.ADD">
+            <div>
+                <h1 class="ui center aligned header">Adding an entry</h1>
+                <template x-if="$store.state.adding_state.kind === null">
+                    <div>
+                        <h3 class="ui center aligned header">
+                            Please choose what kind:
+                        </h3>
+                        <br />
+                        <div
+                            class="ui inverted three column stackable grid container"
+                        >
+                            <template x-for="kind_key in Object.keys(ADD_KIND)">
+                                <div class="column inverted">
+                                    <div
+                                        class="ui message"
+                                        @click="$store.state.adding_state.changeKind(ADD_KIND[kind_key])"
+                                    >
+                                        <span
+                                            x-text="ADD_KIND[kind_key]"
+                                        ></span>
+                                        <br />
+                                        <sub
+                                            x-text="info_add_kind[ADD_KIND[kind_key]]"
+                                        ></sub>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="$store.state.adding_state.kind !== null">
+                    <div>
+                        <h3 class="ui center aligned header">
+                            Adding a new
+                            <span
+                                x-text="$store.state.adding_state.kind"
+                            ></span>
+                            record
+                        </h3>
+                        <div class="container ui">
+                            <template
+                                x-if="$store.state.error_message !== null"
+                            >
+                                <div class="ui error message">
+                                    <span
+                                        x-text="$store.state.error_message"
+                                    ></span>
+                                </div>
+                            </template>
+                            <template
+                                x-if="$store.state.success_message !== null"
+                            >
+                                <div class="ui success message">
+                                    <span
+                                        x-text="$store.state.success_message"
+                                    ></span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="$store.state.adding_state.kind == 'Product'">
+                    <div class="container ui">
+                        <br />
+
+                        <form class="ui large form">
+                            <div class="ui segment">
+                                <div class="field">
+                                    <div class="ui left input">
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            placeholder="Name"
+                                            x-model="$store.state.adding_state.values.name"
+                                        />
+                                    </div>
+                                </div>
+                                <!--<div class="field">
+                                    <div class="ui action input">
+                                        <select
+                                            class="ui input selection dropdown"
+                                            x-model="$store.state.adding_state.values.type"
+                                        >
+                                            <option value="type">Type</option>
+                                            <template
+                                                x-for="type in PRODUCT_TYPES"
+                                            >
+                                                <option x-bind:value="type">
+                                                    <span x-text="type"></span>
+                                                </option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>-->
+                                <div class="field">
+                                    <div class="ui action input">
+                                        <select
+                                            class="ui input selection dropdown"
+                                            x-model="$store.state.adding_state.values.unit"
+                                        >
+                                            <option value="type">Unité</option>
+                                            <template
+                                                x-for="type in UNIT_TYPES"
+                                            >
+                                                <option x-bind:value="type">
+                                                    <span x-text="type"></span>
+                                                </option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div
+                                    class="ui medium fluid primary submit button"
+                                    @click="$store.state.submit_add_form()"
+                                >
+                                    Add
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </template>
+                <template x-if="$store.state.adding_state.kind == 'Packaging'">
+                    <div class="container ui">
+                        <br />
+
+                        <div class="ui large form" aria-disabled="">
+                            <div class="ui segment">
+                                <div class="field">
+                                    <div class="ui left input">
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            placeholder="Name"
+                                            x-model="$store.state.adding_state.values.name"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui action input">
+                                        <input
+                                            type="text"
+                                            name="ean13"
+                                            placeholder="Barcode"
+                                            x-model="$store.state.adding_state.values.ean13"
+                                        />
+                                        <button
+                                            class="ui teal right labeled icon button"
+                                            @click="document.getElementById('fileInput').click()"
+                                        >
+                                            <i class="barcode icon"></i>
+                                            Scan
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui input attached">
+                                        <div class="ui icon input">
+                                            <input
+                                                x-model="$store.state.search_string"
+                                                class="ui input"
+                                                Read
+                                                placeholder="Search for a product"
+                                                @change="$store.state.adding_getUnitFromProduct()"
+                                            />
+                                            <i class="search icon"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ui action input">
+                                        <select
+                                            class="ui input selection dropdown left"
+                                            x-model="$store.state.adding_state.values.productid"
+                                            @change="$store.state.adding_getUnitFromProduct()"
+                                        >
+                                            <!--<option value="product">
+                                                Product kind
+                                            </option>-->
+                                            <template
+                                                x-for="product in $store.state.productSearch"
+                                            >
+                                                <option
+                                                    x-bind:value="product.id"
+                                                >
+                                                    <span
+                                                        x-text="product.name"
+                                                    ></span>
+                                                </option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui labeled input">
+                                        <input
+                                            type="number"
+                                            name="quantity"
+                                            placeholder="Quantity"
+                                            x-model="$store.state.adding_state.values.quantity"
+                                        />
+                                        <div class="ui label">
+                                            <span
+                                                x-text="$store.state.adding_state.values.unit"
+                                            ></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="ui medium fluid primary submit button"
+                                    @click="$store.state.submit_add_form()"
+                                >
+                                    Add
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template x-if="$store.state.adding_state.kind == 'Inventory'">
+                    <div class="container ui">
+                        <br />
+
+                        <div class="ui large form" aria-disabled="">
+                            <div class="ui segment">
+                                <div class="field">
+                                    <div class="ui stackable grid container">
+                                        <div class="two column row">
+                                            <div class="column">
+                                                <div class="ui segment">
+                                                    <div class="ui icon input">
+                                                        <input
+                                                            x-model="$store.state.search_string"
+                                                            class="ui input"
+                                                            placeholder="Search for a product"
+                                                        />
+                                                        <i
+                                                            class="search icon"
+                                                        ></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="column">
+                                                <div class="ui segment">
+                                                    <div
+                                                        class="ui action input"
+                                                    >
+                                                        <input
+                                                            type="text"
+                                                            name="ean13"
+                                                            placeholder="Barcode"
+                                                            x-model="$store.state.adding_state.values.ean13"
+                                                        />
+                                                        <button
+                                                            class="ui teal right labeled icon button"
+                                                            @click="document.getElementById('fileInput').click()"
+                                                        >
+                                                            <i
+                                                                class="barcode icon"
+                                                            ></i>
+                                                            Scan
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui action input labeled">
+                                        <div class="ui label">Packaging</div>
+                                        <select
+                                            class="ui input selection dropdown select"
+                                            x-model="$store.state.adding_state.values.packageid"
+                                        >
+                                            <template
+                                                x-for="product in $store.state.packageSearch"
+                                            >
+                                                <option
+                                                    x-bind:value="product.id"
+                                                >
+                                                    <span
+                                                        x-text="product.name"
+                                                    ></span>
+                                                </option>
+                                            </template>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="ui input labeled">
+                                        <div class="ui label">
+                                            Expiration date
+                                        </div>
+                                        <input
+                                            id="expdate"
+                                            type="date"
+                                            name="expiration"
+                                            placeholder="Expiration"
+                                            x-model="$store.state.adding_state.values.expiration"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="field"></div>
+
+                                <div class="field">
+                                    <div
+                                        class="stackable two column ui grid container"
+                                    >
+                                        <div class="column">
+                                            <div class="ui segment">
+                                                <div
+                                                    class="ui action input small"
+                                                >
+                                                    <button
+                                                        class="ui teal right icon button"
+                                                        @click="$store.state.adding_state.values.quantity--;
+                                                        $store.state.adding_state.values.quantity = ($store.state.adding_state.values.quantity>0)?$store.state.adding_state.values.quantity:1"
+                                                    >
+                                                        <i
+                                                            class="minus icon"
+                                                        ></i>
+                                                    </button>
+                                                    <input
+                                                        type="text"
+                                                        name="quantity"
+                                                        placeholder="Quantity"
+                                                        x-model="$store.state.adding_state.values.quantity"
+                                                    />
+                                                    <button
+                                                        class="ui teal right icon button"
+                                                        @click="$store.state.adding_state.values.quantity++"
+                                                    >
+                                                        <i
+                                                            class="plus icon"
+                                                        ></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="column">
+                                            <div class="ui segment">
+                                                <div class="ui toggle checkbox">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="is_leftovers"
+                                                        disabled
+                                                    />
+                                                    <label>Leftovers</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="ui medium fluid primary submit button"
+                                    @click="$store.state.submit_add_form()"
+                                >
+                                    Add
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+        <script src="//unpkg.com/alpinejs" defer></script>
+        <script src="js/pocketbase.umd.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/scanner.js"></script>
+    </body>
+</html>
