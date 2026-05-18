@@ -56,10 +56,10 @@ As such, copies of the aforementioned licence(s) have been included in this repo
 
 DISCLAIMER : I am not affiliated with any of the brands and/or products that are named on the following screenshots; moreover, their presence on these screenshots do not represent an endorsement of any kind.
 
-![A screenshot showcasing the addition of an item to the inventory using a partial packaging name](https://i.imgur.com/WNnOhhR.png)
+<img alt="A screenshot showcasing the addition of an item to the inventory using a partial packaging name" src="https://i.imgur.com/WNnOhhR.png" width="300px">
 
-![A screenshot showcasing the addition of an item to the inventory using a partial packaging name, specifically the packaging selection menu post-search](https://i.imgur.com/orQjKpd.png)
+<img alt="A screenshot showcasing the addition of an item to the inventory using a partial packaging name, specifically the packaging selection menu post-search" src="https://i.imgur.com/orQjKpd.png" width="300px">
 
-![A screenshot showcasing the current inventory view](https://i.imgur.com/j0YQL94.png)
+<img alt="A screenshot showcasing the current inventory view" src="https://i.imgur.com/j0YQL94.png" width="300px">
 
-![A screenshot showcasing the logging of an inventory item having been used](https://i.imgur.com/choPrnz.png)
+<img alt="A screenshot showcasing the logging of an inventory item having been used" src="https://i.imgur.com/choPrnz.png" width="300px">
