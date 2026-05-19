@@ -111,9 +111,6 @@ document.addEventListener("alpine:init", () => {
           console.log(`Resetting numeric adding_state.values[${key}] to null`);
           this.adding_state.values[key] = null;
         } else if (typeof this.adding_state.values[key] === "string") {
-          console.log(
-            `Resetting string adding_state.values[${key}] to empty string`,
-          );
           this.adding_state.values[key] = "";
         }
       });

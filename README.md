@@ -2,7 +2,7 @@
 
 Stoks is an easy-to-deploy, multi-user web application meant to help with organising and maintaining an up-to-date inventory of food items in one's home. Importantly, it is **very much** in early development and is lacking somewhat important features and has not been made with security in mind. However, the features that are there do indeed work quite well! I am currently using it at home and I'm very regularly working on adding new features; contributions and propositions are also welcome. I know the code looks like shit, but eh, take it or improve it ;)
 
-Stoks' front-end is made with [Alpine.js](https://alpinejs.dev/), [Pocketbase's JS SDK](https://github.com/pocketbase/js-sdk) and [Semantic UI](https://github.com/Semantic-Org/Semantic-UI-CSS) for the styling. Its back-end is solely composed of Pocketbase, as it handles database operations with a REST API and is able to serve the static files that make up the front-end.
+Stoks' front-end is made with [Alpine.js](https://alpinejs.dev/), [Pocketbase's JS SDK](https://github.com/pocketbase/js-sdk) and [Semantic UI](https://github.com/Semantic-Org/Semantic-UI-CSS) for the styling. Its back-end is solely composed of Pocketbase, as it handles database operations with a REST API and is able to serve the static files that make up the front-end. Stoks also uses the [barcode-detector](https://github.com/Sec-ant/barcode-detector) polyfill to offer Barcode usage on browser that wouldn't otherwise support it.
 
 ## Terminology
 
